@@ -37,14 +37,43 @@ static bool	isPseudoLiteral(const std::string &literal)
 
 static void	printPseudo(const std::string &literal)
 {
-	std::string base = literal;
+	std::string floatValue;
+	std::string doubleValue;
 
-	if (!base.empty() && base[base.size() - 1] == 'f')
-		base.erase(base.size() - 1);
 	std::cout << "char: impossible" << std::endl;
 	std::cout << "int: impossible" << std::endl;
-	std::cout << "float: " << base << 'f' << std::endl;
-	std::cout << "double: " << base << std::endl;
+	if (literal == "nan")
+	{
+		floatValue = "nanf";
+		doubleValue = "nan";
+	}
+	else if (literal == "nanf")
+	{
+		floatValue = "nanf";
+		doubleValue = "nan";
+	}
+	else if (literal == "+inf")
+	{
+		floatValue = "+inff";
+		doubleValue = "+inf";
+	}
+	else if (literal == "-inf")
+	{
+		floatValue = "-inff";
+		doubleValue = "-inf";
+	}
+	else if (literal == "+inff")
+	{
+		floatValue = "+inff";
+		doubleValue = "+inf";
+	}
+	else if (literal == "-inff")
+	{
+		floatValue = "-inff";
+		doubleValue = "-inf";
+	}
+	std::cout << "float: " << floatValue << std::endl;
+	std::cout << "double: " << doubleValue << std::endl;
 }
 
 static bool	isCharLiteral(const std::string &literal)
@@ -124,6 +153,7 @@ static void	printDouble(double value)
 		std::cout << std::setprecision(15) << value;
 	std::cout << std::endl;
 }
+
 
 void	ScalarConverter::convert(const std::string &literal)
 {

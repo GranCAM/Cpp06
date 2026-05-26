@@ -16,7 +16,7 @@ int	main(void)
 	serialized = Serializer::serialize(&data);
 	restored = Serializer::deserialize(serialized);
 
-	std::cout << "original address : " << &data << std::endl;
+	std::cout << "original address  : " << &data << std::endl;
 	std::cout << "serialized value  : " << serialized << std::endl;
 	std::cout << "restored address  : " << restored << std::endl;
 	std::cout << "same pointer      : " << std::boolalpha << (&data == restored) << std::endl;
